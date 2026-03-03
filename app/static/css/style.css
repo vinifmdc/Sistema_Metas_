@@ -1,0 +1,40 @@
+/* Cores e estilos customizados para o Sistema de Metas */
+
+/* Alerta Orange para a escala D */
+.alert-orange {
+    background-color: #fff3cd;
+    border: 1px solid #ffecb5;
+    color: #856404;
+}
+
+.alert-orange strong {
+    color: #856404;
+}
+
+/* Estilos para a tabela de metas */
+.table-hover tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Estilos dos badges de status */
+.badge {
+    padding: 0.5rem 0.75rem;
+    font-weight: 600;
+}
+
+/* Estilos dos botões de ação */
+.btn-outline-info:hover {
+    background-color: #17a2b8;
+    color: white;
+}
+
+/* Estilos para cards */
+.card {
+    border-radius: 0.5rem;
+}
+
+/* Estilos para títulos de seção */
+h5.text-secondary {
+    color: #6c757d;
+    font-weight: 600;
+}

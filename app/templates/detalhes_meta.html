@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}Detalhes da Meta - {{ colaborador.nome }}{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+  <div class="col-md-8">
+    <h2 class="text-primary fw-bold">Detalhes da Meta</h2>
+    <p class="text-muted">Colaborador: <strong>{{ colaborador.nome }}</strong></p>
+  </div>
+  <div class="col-md-4 text-md-end">
+    <a href="/equipe/{{ colaborador.id }}/metas" class="btn btn-outline-secondary shadow-sm">Voltar</a>
+  </div>
+</div>
+
+<div class="card shadow-sm border-0 mb-4">
+  <div class="card-body p-4">
+    <!-- Informações Básicas da Meta -->
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <h5 class="text-secondary fw-bold border-bottom pb-2">Indicador/Meta</h5>
+        <p class="card-text">{{ meta.indicador }}</p>
+      </div>
+      <div class="col-md-3">
+        <h5 class="text-secondary fw-bold border-bottom pb-2">Perspectiva</h5>
+        <p class="card-text">{{ meta.perspectiva }}</p>
+      </div>
+      <div class="col-md-3">
+        <h5 class="text-secondary fw-bold border-bottom pb-2">Peso</h5>
+        <p class="card-text"><strong>{{ meta.peso }}%</strong></p>
+      </div>
+    </div>
+
+    <!-- Escala de Avaliação -->
+    <h5 class="text-secondary fw-bold border-bottom pb-2 mb-3">Escala de Avaliação</h5>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <div class="alert alert-success" role="alert">
+          <strong>A:</strong> {{ meta.escala_a }}
+        </div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <div class="alert alert-info" role="alert">
+          <strong>B:</strong> {{ meta.escala_b }}
+        </div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <div class="alert alert-warning" role="alert">
+          <strong>C:</strong> {{ meta.escala_c }}
+        </div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <div class="alert alert-orange" role="alert">
+          <strong>D:</strong> {{ meta.escala_d }}
+        </div>
+      </div>
+      <div class="col-md-12 mb-3">
+        <div class="alert alert-danger" role="alert">
+          <strong>E:</strong> {{ meta.escala_e }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Status Atual -->
+    <div class="row mt-4 mb-4">
+      <div class="col-md-12">
+        <h5 class="text-secondary fw-bold border-bottom pb-2">Status Atual</h5>
+        <p class="mt-2">
+          <span class="badge 
+            {% if meta.status == 'Pendente' %}bg-warning text-dark{% elif meta.status == 'Aprovada' %}bg-success{% elif meta.status == 'Rejeitada' %}bg-danger{% endif %}
+          ">
+            {{ meta.status }}
+          </span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Justificativa (se preenchida) -->
+    {% if meta.justificativa %}
+    <div class="row mb-4">
+      <div class="col-md-12">
+        <h5 class="text-secondary fw-bold border-bottom pb-2">Justificativa do Colaborador</h5>
+        <p class="card-text">{{ meta.justificativa }}</p>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Avaliação (se preenchida) -->
+    {% if meta.avaliacao %}
+    <div class="row mb-4">
+      <div class="col-md-4">
+        <h5 class="text-secondary fw-bold border-bottom pb-2">Avaliação</h5>
+        <p class="card-text"><strong>{{ meta.avaliacao }}</strong></p>
+      </div>
+      <div class="col-md-4">
+        <h5 class="text-secondary fw-bold border-bottom pb-2">Nota</h5>
+        <p class="card-text"><strong>{{ meta.nota }}</strong></p>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Botões de Aprovação/Rejeição (apenas se status ainda é Pendente) -->
+    {% if meta.status == 'Pendente' %}
+    <div class="row mt-5 pt-4 border-top">
+      <div class="col-md-12">
+        <h5 class="text-secondary fw-bold mb-3">Como Gestor, você pode:</h5>
+        <div class="d-flex gap-3">
+          <form action="/equipe/{{ colaborador.id }}/metas/{{ meta.id }}/aprovar" method="POST" style="display:inline;">
+            <button type="submit" class="btn btn-success btn-lg fw-bold">
+              ✓ Aprovar Meta
+            </button>
+          </form>
+          <form action="/equipe/{{ colaborador.id }}/metas/{{ meta.id }}/rejeitar" method="POST" style="display:inline;">
+            <button type="submit" class="btn btn-danger btn-lg fw-bold">
+              ✗ Rejeitar Meta
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div class="alert alert-info mt-4" role="alert">
+      <strong>ℹ️ Informação:</strong> Esta meta já foi {{ meta.status|lower }} e não pode ser modificada.
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
